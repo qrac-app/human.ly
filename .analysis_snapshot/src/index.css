@@ -1,0 +1,157 @@
+/*
+* TailwindCSS & ShadCN.
+* @see https://tailwindcss.com/docs/guides/vite
+* @see https://ui.shadcn.com
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Fixed light theme - no dark mode */
+    --background: 251 88% 95%; /* amber-50 */
+    --foreground: 0 0% 0%; /* black */
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 0 0% 0%; /* black */
+    --popover: 0 0% 100%; /* white */
+    --popover-foreground: 0 0% 0%; /* black */
+    --primary: 0 0% 0%; /* black */
+    --primary-foreground: 0 0% 100%; /* white */
+    --secondary: 0 0% 96%; /* gray-50 */
+    --secondary-foreground: 0 0% 0%; /* black */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%; /* gray-600 */
+    --accent: 251 88% 95%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%; /* black */
+    --input: 0 0% 0%; /* black */
+    --ring: 25 95% 53%; /* orange-400 */
+    --radius: 0rem; /* no rounded corners for neobrutalism */
+    --muted-grid: rgba(0, 0, 0, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-black;
+  }
+  body {
+    @apply bg-amber-50 text-black;
+  }
+  /* Ensure text is visible everywhere */
+  input,
+  textarea,
+  select,
+  button,
+  a,
+  p,
+  h1, h2, h3, h4, h5, h6,
+  span,
+  div {
+    @apply text-black;
+  }
+  /* Override any theme-based colors */
+  .text-primary {
+    @apply text-black !important;
+  }
+  .text-primary\/60,
+  .text-primary\/80 {
+    @apply text-gray-600 !important;
+  }
+  .text-muted-foreground {
+    @apply text-gray-600 !important;
+  }
+}
+
+body {
+  font-size: 14px;
+  font-weight: 400;
+  font-family: system-ui, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  cursor: pointer;
+  @apply transition duration-200 active:opacity-60;
+}
+
+button {
+  cursor: pointer;
+  @apply transition duration-200 active:scale-[0.98];
+}
+
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+}
+
+::selection {
+  color: hsl(var(--secondary-foreground));
+  background-color: hsl(var(--accent));
+}
+
+/*
+* Misc
+*/
+.base-grid {
+  @apply will-change-auto;
+
+  background-size: 30px 30px;
+  background-image: linear-gradient(90deg, var(--muted-grid) 1px, transparent 0),
+    linear-gradient(180deg, var(--muted-grid) 1px, transparent 0);
+}
+
+/*
+* Neobrutalist Utilities
+*/
+.neo-border {
+  @apply border-[3px] border-black;
+}
+
+.neo-border-thick {
+  @apply border-[4px] border-black;
+}
+
+.neo-shadow {
+  @apply shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+}
+
+.neo-shadow-sm {
+  @apply shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+}
+
+.neo-shadow-lg {
+  @apply shadow-[6px_6px_0px_0px_rgba(0,0,0,1)];
+}
+
+.neo-shadow-xl {
+  @apply shadow-[8px_8px_0px_0px_rgba(0,0,0,1)];
+}
+
+/* Neobrutalist button hover effect */
+.neo-button-hover {
+  @apply transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+}
+
+/* Offset shadow element */
+.neo-offset-shadow::before {
+  content: "";
+  @apply absolute -bottom-2 -right-2 h-full w-full bg-black -z-10;
+}
+
+/* Animated underline */
+.neo-underline {
+  @apply relative;
+}
+
+.neo-underline::after {
+  content: "";
+  @apply absolute -bottom-1 left-0 h-3 w-full bg-orange-400 -rotate-1 -z-10;
+}
